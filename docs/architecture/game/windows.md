@@ -10,7 +10,7 @@ The module uses its inherited broadcaster for text input changes and provider fa
 
 | Event | Interface | Invoker | When |
 |-------|-----------|---------|------|
-| `WindowChanged` | `IWindowChanged.OnWindowChanged(bool)` | `WindowsModule` | The active window changes. The session module updates its input gate. |
+| `WindowChanged` | `IWindowChanged.OnWindowChanged(WindowChanged)` | `WindowsModule` | The active window changes. The session module updates its input gate. |
 
 `GameClient` binds the hook on the client broadcaster. The window module also implements `IGameStarted` to preload the loading view before the session hook.
 

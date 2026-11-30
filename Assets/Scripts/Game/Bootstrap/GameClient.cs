@@ -55,10 +55,10 @@ namespace Game.Bootstrap
         {
             base.CreateModules();
 
-            Modules.BindAsync<GameStarted, IGameStarted>((module, _) => module.OnGameStarted());
-            Modules.Bind<WindowChanged, IWindowChanged>((module, message) => module.OnWindowChanged(message.HasOpenWindow));
+            Modules.BindAsync<GameStarted, IGameStarted>((module, message) => module.OnGameStarted(message));
+            Modules.Bind<WindowChanged, IWindowChanged>((module, message) => module.OnWindowChanged(message));
             Modules.Bind<NetworkSnapshotChanged, INetworkSnapshotChanged>(
-                (module, message) => module.OnNetworkSnapshotChanged(message.Snapshot));
+                (module, message) => module.OnNetworkSnapshotChanged(message));
 
             var session = Records.GetRecord<SessionRecord>();
             if (string.IsNullOrWhiteSpace(session.ScenePath))
@@ -72,8 +72,8 @@ namespace Game.Bootstrap
                 throw new InvalidOperationException("Set the loading window asset ID in WindowsRecord");
             }
 
-            IWindowsModule windowsModule = new WindowsModule(Assets, _input, windows, Broadcaster);
-            var sessionModule = new SessionModule(_network, _input, Assets, windowsModule, session);
+            IWindowsModule windowsModule = new WindowsModule(Assets, Records, _input, windows, Broadcaster);
+            var sessionModule = new SessionModule(_network, _input, Assets, Records, windowsModule, session);
             AddModule(windowsModule);
             Session = AddModule(sessionModule);
         }

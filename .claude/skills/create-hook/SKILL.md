@@ -19,7 +19,7 @@ Find out these facts. Ask the user only for what you cannot find in the code.
 |------|------|
 | Name of the moment | Past tense, for example `UserConnected`. The event has this name. The interface is `I<Name>`. The method is `On<Name>`. |
 | Sync or async | Sync uses `Event`, `Bind` and `Broadcast`. Async uses `AsyncEvent`, `BindAsync` and `BroadcastAsync`, and the method returns `UniTask`. Use async if a handler must finish before the invoker continues. |
-| Payload | The data that a handler needs. It goes on the event as read-only properties. |
+| Payload | The data that a handler needs. It goes on the event as read-only properties. The handler receives the whole event. |
 | Invoker | The code that broadcasts the event. |
 
 ## 2. Put the files next to the invoker
@@ -56,14 +56,14 @@ namespace Game.Connection
 {
     public interface IUserConnected
     {
-        void OnUserConnected(UserInfo user);
+        void OnUserConnected(UserConnected message);
     }
 }
 ```
 
 Async hook: the event derives from `AsyncEvent`. The interface method returns `UniTask` (`using Cysharp.Threading.Tasks;`).
 
-If the hook has no payload, the event has no members and the method has no parameters.
+The method of the interface always has one parameter: the event. Do not pass parts of the event. If the hook has no payload, the event has no members, but the method still receives it.
 
 Follow `docs/code-style.md`: the opening bracket on the next line, `var` where possible, no unneeded comments, and no `try` or `catch`.
 
@@ -92,8 +92,8 @@ If you make a new folder, it needs a `<Folder>.meta` file with `folderAsset: yes
 Add one call in `GameClient.CreateModules`, after `base.CreateModules()`:
 
 ```csharp
-Modules.Bind<UserConnected, IUserConnected>((module, message) => module.OnUserConnected(message.User));
-Modules.BindAsync<UserConnected, IUserConnected>((module, message) => module.OnUserConnected(message.User));
+Modules.Bind<UserConnected, IUserConnected>((module, message) => module.OnUserConnected(message));
+Modules.BindAsync<UserConnected, IUserConnected>((module, message) => module.OnUserConnected(message));
 ```
 
 Use the first line for a sync hook and the second for an async hook. A hook without a `Bind` call reaches no module, and the code does not report it.

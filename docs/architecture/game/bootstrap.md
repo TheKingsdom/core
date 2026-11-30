@@ -29,15 +29,15 @@ A hook lives in the same folder and has the same namespace as its invoker. The i
 
 | Event | Interface | Invoker | When it fires |
 |-------|-----------|---------|---------------|
-| `GameStarted` (`AsyncEvent`) | `IGameStarted` with `UniTask OnGameStarted()` | `GameClient` | `GameClient.StartGame` broadcasts it with `BroadcastAsync`, after the modules start. It waits for each handler. |
-| `NetworkSnapshotChanged` (`Event`) | `INetworkSnapshotChanged.OnNetworkSnapshotChanged` | `GameClient` | The client receives a snapshot from `NetworkService`. |
+| `GameStarted` (`AsyncEvent`) | `IGameStarted` with `UniTask OnGameStarted(GameStarted)` | `GameClient` | `GameClient.StartGame` broadcasts it with `BroadcastAsync`, after the modules start. It waits for each handler. |
+| `NetworkSnapshotChanged` (`Event`) | `INetworkSnapshotChanged.OnNetworkSnapshotChanged(NetworkSnapshotChanged)` | `GameClient` | The client receives a snapshot from `NetworkService`. |
 
 `GameClient` also binds the [window hook](windows.md#hooks).
 
 `GameClient.CreateModules` connects the event to the interface:
 
 ```csharp
-Modules.BindAsync<GameStarted, IGameStarted>((module, _) => module.OnGameStarted());
+Modules.BindAsync<GameStarted, IGameStarted>((module, message) => module.OnGameStarted(message));
 ```
 
 ### How to receive a hook
@@ -51,7 +51,7 @@ Use the skill [`create-hook`](../../../.claude/skills/create-hook/SKILL.md). It 
 
 1. Find the code that broadcasts the event. This is the invoker.
 2. Make an event class in the folder of the invoker. Use `Event` for a synchronous hook. Use `AsyncEvent` for an asynchronous hook. Use the namespace of the invoker.
-3. Make an interface with one method in the same folder. An asynchronous method returns `UniTask`.
+3. Make an interface with one method in the same folder. The method receives the whole event. An asynchronous method returns `UniTask`.
 4. Add a `Modules.Bind` or `Modules.BindAsync` call in `GameClient.CreateModules`.
 5. Broadcast the event with `Broadcast` or `BroadcastAsync` on the client bus, at the moment that the hook marks.
 6. Add the hook to the table on this page. If the invoker is in a module folder, add it to the folder page of that module.

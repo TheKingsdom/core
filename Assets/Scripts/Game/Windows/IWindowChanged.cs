@@ -2,6 +2,6 @@ namespace Game.Windows
 {
     public interface IWindowChanged
     {
-        void OnWindowChanged(bool hasOpenWindow);
+        void OnWindowChanged(WindowChanged message);
     }
 }

@@ -4,6 +4,6 @@ namespace Game.Bootstrap
 {
     public interface IGameStarted
     {
-        UniTask OnGameStarted();
+        UniTask OnGameStarted(GameStarted message);
     }
 }

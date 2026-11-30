@@ -7,6 +7,7 @@ using Core.Networking.Core;
 using Core.Networking.Fusion;
 using Core.Networking.Players;
 using Core.Services.Asset;
+using Core.Services.Data;
 using Cysharp.Threading.Tasks;
 using Fusion;
 using Game.Bootstrap;
@@ -21,7 +22,6 @@ namespace Game.Session
     {
         private readonly NetworkService _network;
         private readonly LocalInputService _input;
-        private readonly IAssetService _assets;
         private readonly IWindowsModule _windows;
         private readonly SessionRecord _record;
         private readonly CancellationTokenSource _lifetime = new();
@@ -35,12 +35,11 @@ namespace Game.Session
 
         private GameSessionView GameView => _gameView?.Value;
 
-        public SessionModule(NetworkService network, LocalInputService input, IAssetService assets, IWindowsModule windows,
-            SessionRecord record)
+        public SessionModule(NetworkService network, LocalInputService input, IAssetService assets,
+            IRecordService records, IWindowsModule windows, SessionRecord record) : base(assets, records)
         {
             _network = network;
             _input = input;
-            _assets = assets;
             _windows = windows;
             _record = record;
 
@@ -89,7 +88,7 @@ namespace Game.Session
             }
         }
 
-        async UniTask IGameStarted.OnGameStarted()
+        async UniTask IGameStarted.OnGameStarted(GameStarted message)
         {
             if (!string.IsNullOrWhiteSpace(_record.StartupRoom))
             {
@@ -171,10 +170,11 @@ namespace Game.Session
             return _inputPlayer;
         }
 
-        void IWindowChanged.OnWindowChanged(bool hasOpenWindow) => UpdateGameplayGate(hasOpenWindow);
+        void IWindowChanged.OnWindowChanged(WindowChanged message) => UpdateGameplayGate(message.HasOpenWindow);
 
-        void INetworkSnapshotChanged.OnNetworkSnapshotChanged(NetworkSnapshot snapshot)
+        void INetworkSnapshotChanged.OnNetworkSnapshotChanged(NetworkSnapshotChanged message)
         {
+            var snapshot = message.Snapshot;
             if (snapshot.Phase != ConnectionPhase.InRoom && GameView)
             {
                 try
@@ -285,7 +285,7 @@ namespace Game.Session
             token.ThrowIfCancellationRequested();
             ReleaseGameView();
             var id = _record.GameViewId;
-            var pending = _assets.Instantiate<GameSessionView>(id).AsTask();
+            var pending = Assets.Instantiate<GameSessionView>(id).AsTask();
             GameSessionView view;
             try
             {
@@ -310,7 +310,7 @@ namespace Game.Session
             }
 
             view.Inject(new SessionViewData(registration.Scene, player, _network.Snapshot));
-            view.Init(this, _assets);
+            view.Init(this, Assets);
             token.ThrowIfCancellationRequested();
             if (!ReferenceEquals(GameView, view))
             {
@@ -326,7 +326,7 @@ namespace Game.Session
         {
             var view = await pending.AsUniTask();
             await UniTask.SwitchToMainThread();
-            _assets.Destroy(new DefaultInstance<GameSessionView>(id, view));
+            Assets.Destroy(new DefaultInstance<GameSessionView>(id, view));
         }
 
         private void ReleaseGameView()
@@ -354,7 +354,7 @@ namespace Game.Session
                         instance.Value.gameObject.SetActive(false);
                     }
 
-                    _assets.Destroy(instance);
+                    Assets.Destroy(instance);
                 }
                 finally
                 {

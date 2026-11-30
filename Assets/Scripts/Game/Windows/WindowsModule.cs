@@ -6,6 +6,7 @@ using Core.Infra.Module;
 using Core.Input;
 using Core.Input.TextInput;
 using Core.Services.Asset;
+using Core.Services.Data;
 using Core.UI;
 using Core.UI.Windows;
 using Cysharp.Threading.Tasks;
@@ -19,7 +20,6 @@ namespace Game.Windows
 {
     public sealed class WindowsModule : BaseModule, IWindowsModule, IWindowsModuleInternal, IGameStarted
     {
-        private readonly IAssetService _assets;
         private readonly LocalInputService _input;
         private readonly IBroadcaster _clientBroadcaster;
         private readonly WindowsRecord _record;
@@ -38,10 +38,9 @@ namespace Game.Windows
 
         public bool HasOpenWindow => _windows.CurrentWindow;
 
-        public WindowsModule(IAssetService assets, LocalInputService input, WindowsRecord record,
-            IBroadcaster clientBroadcaster)
+        public WindowsModule(IAssetService assets, IRecordService records, LocalInputService input,
+            WindowsRecord record, IBroadcaster clientBroadcaster) : base(assets, records)
         {
-            _assets = assets;
             _input = input;
             _record = record;
             _clientBroadcaster = clientBroadcaster;
@@ -74,7 +73,7 @@ namespace Game.Windows
             HandleCancelAsync(_lifetime.Token).SuppressCancellationThrow().Forget(Debug.LogException);
         }
 
-        async UniTask IGameStarted.OnGameStarted()
+        async UniTask IGameStarted.OnGameStarted(GameStarted message)
         {
             await GetLoadingWindowAsync();
         }
@@ -233,7 +232,7 @@ namespace Game.Windows
             where TWindow : WindowBase<IWindowsModuleInternal>
         {
             var token = _lifetime.Token;
-            var view = await _assets.Instantiate<TWindow>(id);
+            var view = await Assets.Instantiate<TWindow>(id);
             var instance = new DefaultInstance<TWindow>(id, view);
             try
             {
@@ -245,7 +244,7 @@ namespace Game.Windows
                     field.Configure(_textInput, _input, view.gameObject);
                 }
 
-                view.Init(this, _assets);
+                view.Init(this, Assets);
                 token.ThrowIfCancellationRequested();
                 return instance;
             }
@@ -272,7 +271,7 @@ namespace Game.Windows
             }
             finally
             {
-                _assets.Destroy(instance);
+                Assets.Destroy(instance);
             }
         }
 

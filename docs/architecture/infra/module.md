@@ -47,6 +47,12 @@ public interface IModule : IDisposable
 
 Refer to [messaging](messaging.md).
 
+```csharp
+protected BaseModule(IAssetService assets, IRecordService records)
+```
+
+The constructor of `BaseModule` receives the [asset service](../services/asset/README.md) and the [record service](../services/data.md). A module reads them from the protected properties `Assets` and `Records`. It does not keep its own fields for these services. A subclass passes both services to the base constructor.
+
 A module derives from `BaseModule`. It implements its public interface and its internal interface. Other modules receive the module as the public interface. If a module must give an object to a view, it uses the `Internal` interface.
 
 ### ModuleScope
@@ -72,8 +78,10 @@ A game project defines its module hooks. It can bind a service message published
 
 `Bind` connects an event to an interface. `call` receives the module and the event. `BindAsync` does the same for an `AsyncEvent`. `call` returns a `UniTask`.
 
+The method of a hook interface receives the whole event. `call` does not take parts of the event.
+
 ```csharp
-Modules.BindAsync<GameStarted, IGameStarted>((module, _) => module.OnGameStarted());
+Modules.BindAsync<GameStarted, IGameStarted>((module, message) => module.OnGameStarted(message));
 ```
 
 When `ModuleScope` attaches a module, it subscribes one handler to the `IBroadcaster` for each binding that the module matches. A module matches a binding when it implements the interface of the binding. To fire a hook, any code broadcasts the event on the same bus.

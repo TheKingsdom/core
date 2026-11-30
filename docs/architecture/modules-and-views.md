@@ -8,7 +8,7 @@ This responsibility gives the structure of a feature. A module holds the behavio
 
 | Part | What it does | Folder page |
 |------|--------------|-------------|
-| `IModule`, `BaseModule`, `IInternalModule` | The module types. `BaseModule` gives each module its own event bus. This bus is only for the module and its views. | [Infra/Module](infra/module.md) |
+| `IModule`, `BaseModule`, `IInternalModule` | The module types. `BaseModule` gives each module the asset service, the record service and its own event bus. This bus is only for the module and its views. | [Infra/Module](infra/module.md) |
 | `ViewBase<T>` | The base class for the views of a module. | [Infra/View](infra/view.md) |
 
 ## Shape of a feature

@@ -795,13 +795,15 @@ namespace Core.Tests.Integration
             UnityEngine.Object.Destroy(actions);
 
             var assets = CreateFixtureAssets(root.transform, startupTarget, failView);
+            var records = new RecordService(assets);
             var scope = new ModuleScope(bus);
             _scopes.Add(scope);
-            var windows = scope.Add(new WindowsModule(assets, input, assets.WindowsRecord, bus));
-            var module = scope.Add(new SessionModule(network, input, assets, windows, assets.SessionRecord));
-            scope.BindAsync<GameStarted, IGameStarted>((handler, _) => handler.OnGameStarted());
-            scope.Bind<WindowChanged, IWindowChanged>((handler, change) => handler.OnWindowChanged(change.HasOpenWindow));
-            scope.Bind<NetworkSnapshot, INetworkSnapshotChanged>((handler, change) => handler.OnNetworkSnapshotChanged(change));
+            var windows = scope.Add(new WindowsModule(assets, records, input, assets.WindowsRecord, bus));
+            var module = scope.Add(new SessionModule(network, input, assets, records, windows, assets.SessionRecord));
+            scope.BindAsync<GameStarted, IGameStarted>((handler, message) => handler.OnGameStarted(message));
+            scope.Bind<WindowChanged, IWindowChanged>((handler, message) => handler.OnWindowChanged(message));
+            scope.Bind<NetworkSnapshot, INetworkSnapshotChanged>(
+                (handler, snapshot) => handler.OnNetworkSnapshotChanged(new NetworkSnapshotChanged(snapshot)));
             scope.Start();
             return (network, windows, module, bus, input, assets);
         }
@@ -901,7 +903,7 @@ namespace Core.Tests.Integration
             protected override void CreateModules()
             {
                 base.CreateModules();
-                Snapshots = AddModule(new SnapshotObserver());
+                Snapshots = AddModule(new SnapshotObserver(Assets, Records));
             }
 
             protected override IAssetService CreateAssetService() => FixtureAssets;
@@ -914,6 +916,10 @@ namespace Core.Tests.Integration
         {
             public NetworkSnapshot Last { get; private set; }
 
+            public SnapshotObserver(IAssetService assets, IRecordService records) : base(assets, records)
+            {
+            }
+
             public override void Start()
             {
             }
@@ -922,7 +928,8 @@ namespace Core.Tests.Integration
             {
             }
 
-            void INetworkSnapshotChanged.OnNetworkSnapshotChanged(NetworkSnapshot snapshot) => Last = snapshot;
+            void INetworkSnapshotChanged.OnNetworkSnapshotChanged(NetworkSnapshotChanged message) =>
+                Last = message.Snapshot;
         }
 
         private sealed class FixtureAssets : IAssetService
