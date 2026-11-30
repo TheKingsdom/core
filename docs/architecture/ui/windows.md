@@ -1,6 +1,6 @@
 # Windows
 
-Source folder `Assets/Scripts/Core/UI/Windows`. Files `WindowBase.cs` and `WindowStack.cs`.
+Source folder `Packages/com.thekingsdom.core/Core/UI/Windows`. Files `WindowBase.cs` and `WindowStack.cs`.
 
 `WindowBase<TModule>` derives from `ViewBase<TModule>`. Use the owning module's internal interface for `TModule`. The owning module loads the instance by asset ID, initializes it, and adds it to a `WindowStack<TModule>`.
 

@@ -1,6 +1,6 @@
 # Infra/Bootstrap
 
-Source folder: `Assets/Scripts/Core/Infra/Bootstrap`. File: `Client.cs`.
+Source folder: `Packages/com.thekingsdom.core/Core/Infra/Bootstrap`. File: `Client.cs`.
 
 Responsibilities: [Bootstrap and lifecycle](../bootstrap-and-lifecycle.md), [Messaging](../messaging.md).
 

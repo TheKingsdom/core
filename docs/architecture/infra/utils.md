@@ -1,6 +1,6 @@
 # Infra/Utils
 
-Source folder: `Assets/Scripts/Core/Infra/Utils`. File: `TaskUtils.cs`.
+Source folder: `Packages/com.thekingsdom.core/Core/Infra/Utils`. File: `TaskUtils.cs`.
 
 Responsibilities: [Diagnostics](../diagnostics.md), [Commands](../commands.md).
 

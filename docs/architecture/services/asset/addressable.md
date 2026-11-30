@@ -1,6 +1,6 @@
 # Services/Asset/Addressable
 
-Source folder: `Assets/Scripts/Core/Services/Asset/Addressable`. Files: `AddressablesAssetService.cs`, `ObjectAssetHandle.cs`, `GameObjectAssetHandle.cs`, `AssetHandle.cs`.
+Source folder: `Packages/com.thekingsdom.core/Core/Services/Asset/Addressable`. Files: `AddressablesAssetService.cs`, `ObjectAssetHandle.cs`, `GameObjectAssetHandle.cs`, `AssetHandle.cs`.
 
 Responsibility: [Asset management](../../asset-management.md).
 

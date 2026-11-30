@@ -1,6 +1,6 @@
 # Services/Data
 
-Source folder: `Assets/Scripts/Core/Services/Data`. Files: `IRecordService.cs`, `RecordService.cs`, `BaseRecord.cs`, `RecordSO.cs`, `RecordStorage.cs`.
+Source folder: `Packages/com.thekingsdom.core/Core/Services/Data`. Files: `IRecordService.cs`, `RecordService.cs`, `BaseRecord.cs`, `RecordSO.cs`, `RecordStorage.cs`.
 
 Responsibility: [Records](../records.md).
 

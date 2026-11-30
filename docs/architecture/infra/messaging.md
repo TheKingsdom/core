@@ -1,6 +1,6 @@
 # Infra/Messaging
 
-Source folder: `Assets/Scripts/Core/Infra/Messaging`. Files: `IBroadcaster.cs`, `Broadcaster.cs`, `Event.cs`, `AsyncEvent.cs`.
+Source folder: `Packages/com.thekingsdom.core/Core/Infra/Messaging`. Files: `IBroadcaster.cs`, `Broadcaster.cs`, `Event.cs`, `AsyncEvent.cs`.
 
 Responsibility: [Messaging](../messaging.md).
 

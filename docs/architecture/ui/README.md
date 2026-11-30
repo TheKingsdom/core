@@ -1,6 +1,6 @@
 # UI
 
-Source folder: `Assets/Scripts/Core/UI`. Files: UiNavigation.cs, GamepadInputField.cs, UnityTouchKeyboardProvider.cs, PointerEnterRefresher.cs.
+Source folder: `Packages/com.thekingsdom.core/Core/UI`. Files: UiNavigation.cs, GamepadInputField.cs, UnityTouchKeyboardProvider.cs, PointerEnterRefresher.cs.
 
 Responsibility: [Coop sessions](../coop-sessions.md).
 

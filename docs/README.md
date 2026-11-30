@@ -1,10 +1,10 @@
 # Documentation
 
-This folder holds the project documentation for **Core**. Core is a Unity project (`6000.7.0b7`). It contains shared services and separate coop modules. The `Game` assembly composes the services and modules. Add game modules, views, and records to this assembly.
+This folder holds the project documentation for **Core**. Core is a Unity project (`6000.7.0b7`). The package `Packages/com.thekingsdom.core` contains shared services and separate coop modules. The `Game` assembly composes the services and modules. Add game modules, views, and records to this assembly.
 
 ## Practical guides
 
-- [Reuse the modules in another project](reuse-coop.md).
+- [Install the package in another project](reuse-coop.md).
 - [Run tests and inspect results](testing.md).
 
 ## How to read these docs
@@ -25,8 +25,8 @@ docs/
 └── architecture/
     ├── overview.md             assembly, boot sequence, main ideas
     ├── <responsibility>.md     high-level pages (level 2)
-    ├── infra/                  folder pages for Assets/Scripts/Core/Infra
-    ├── services/               folder pages for Assets/Scripts/Core/Services
+    ├── infra/                  folder pages for Packages/com.thekingsdom.core/Core/Infra
+    ├── services/               folder pages for Packages/com.thekingsdom.core/Core/Services
     └── game/                   folder pages for Assets/Scripts/Game
 ```
 

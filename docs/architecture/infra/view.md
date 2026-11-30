@@ -1,6 +1,6 @@
 # Infra/View
 
-Source folder: `Assets/Scripts/Core/Infra/View`. File: `ViewBase.cs`.
+Source folder: `Packages/com.thekingsdom.core/Core/Infra/View`. File: `ViewBase.cs`.
 
 Responsibility: [Modules and views](../modules-and-views.md).
 

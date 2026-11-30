@@ -1,6 +1,6 @@
 # Infra/Commands
 
-Source folder: `Assets/Scripts/Core/Infra/Commands`. Files: `Command.cs`, `IStep.cs`, `SimpleStep.cs`, `AsyncStep.cs`.
+Source folder: `Packages/com.thekingsdom.core/Core/Infra/Commands`. Files: `Command.cs`, `IStep.cs`, `SimpleStep.cs`, `AsyncStep.cs`.
 
 Responsibility: [Commands](../commands.md).
 

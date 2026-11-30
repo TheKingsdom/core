@@ -1,6 +1,6 @@
 # Lifetime
 
-Source folder `Assets/Scripts/Core/Infra/Lifetime`. File `SafeArea.cs`.
+Source folder `Packages/com.thekingsdom.core/Core/Infra/Lifetime`. File `SafeArea.cs`.
 
 `SafeArea` adjusts its RectTransform anchors to the safe screen bounds. The [window base](../ui/windows.md) fits the safe area after it activates the window.
 

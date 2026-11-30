@@ -1,6 +1,6 @@
 # Networking
 
-Source folder: `Assets/Scripts/Core/Networking`.
+Source folder: `Packages/com.thekingsdom.core/Core/Networking`.
 
 Responsibility: [Coop sessions](../coop-sessions.md).
 

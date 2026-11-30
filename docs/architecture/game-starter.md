@@ -15,6 +15,8 @@ This responsibility gives a project that is ready to run. A user of Core opens t
 
 Files: `Assets/Scenes/ClientScene.unity`, `Assets/Resources/RecordsStorage.asset`, `Assets/Scripts/Game`, `Assets/Scripts/Game/Bootstrap`.
 
+The package gives a copy of these files to other projects as the sample "Game Starter". Refer to [Install the package](../reuse-coop.md).
+
 ## How it works
 
 1. The player or the editor runs `ClientScene`.
@@ -43,6 +45,7 @@ Files: `Assets/Scenes/ClientScene.unity`, `Assets/Resources/RecordsStorage.asset
 ## Notes
 
 - `Game.asmdef` references `Core` and `UniTask` by name.
+- After a change to the Game assembly, `ClientScene` or `RecordsStorage`, run `Tools/sync-sample.ps1`.
 - `Assets/Scenes/SampleScene.unity` is the old sample scene. It is not in the build settings.
 
 ## Related responsibilities

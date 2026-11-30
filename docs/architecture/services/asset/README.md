@@ -1,6 +1,6 @@
 # Services/Asset
 
-Source folder: `Assets/Scripts/Core/Services/Asset`. Files: `IAssetService.cs`, `IInstance.cs`, `DefaultInstance.cs`, `IAssetHandle.cs`.
+Source folder: `Packages/com.thekingsdom.core/Core/Services/Asset`. Files: `IAssetService.cs`, `IInstance.cs`, `DefaultInstance.cs`, `IAssetHandle.cs`.
 
 Responsibility: [Asset management](../../asset-management.md).
 

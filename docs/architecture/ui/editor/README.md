@@ -1,6 +1,6 @@
 # Editor
 
-Source folder: `Assets/Scripts/Core/UI/Editor`. Files: Core.UI.Editor.asmdef.
+Source folder: `Packages/com.thekingsdom.core/Core/UI/Editor`. Files: Core.UI.Editor.asmdef.
 
 Responsibility: [Coop sessions](../../coop-sessions.md).
 

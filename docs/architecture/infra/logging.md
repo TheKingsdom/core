@@ -1,6 +1,6 @@
 # Infra/Logging
 
-Source folder: `Assets/Scripts/Core/Infra/Logging`. File: `Log.cs`.
+Source folder: `Packages/com.thekingsdom.core/Core/Infra/Logging`. File: `Log.cs`.
 
 Responsibility: [Diagnostics](../diagnostics.md).
 

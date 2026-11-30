@@ -1,6 +1,6 @@
 # Infra/Module
 
-Source folder: `Assets/Scripts/Core/Infra/Module`. Files: `IModule.cs`, `BaseModule.cs`, `IInternalModule.cs`, `ModuleScope.cs`, `IHookBinding.cs`, `HookBinding.cs`, `AsyncHookBinding.cs`.
+Source folder: `Packages/com.thekingsdom.core/Core/Infra/Module`. Files: `IModule.cs`, `BaseModule.cs`, `IInternalModule.cs`, `ModuleScope.cs`, `IHookBinding.cs`, `HookBinding.cs`, `AsyncHookBinding.cs`.
 
 Responsibilities: [Bootstrap and lifecycle](../bootstrap-and-lifecycle.md), [Modules and views](../modules-and-views.md), [Messaging](../messaging.md).
 

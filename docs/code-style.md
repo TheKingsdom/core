@@ -1,6 +1,6 @@
 # Code style
 
-These rules apply to the C# code in `Assets/Scripts`. The rules for the documents are in [conventions](conventions.md). Refer to the [README](README.md) for the index.
+These rules apply to the C# code in `Assets/Scripts` and `Packages/com.thekingsdom.core`. The rules for the documents are in [conventions](conventions.md). Refer to the [README](README.md) for the index.
 
 ## Naming
 

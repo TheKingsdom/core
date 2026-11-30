@@ -1,6 +1,6 @@
 # Fusion
 
-Source folder: `Assets/Scripts/Core/Networking/Fusion`.
+Source folder: `Packages/com.thekingsdom.core/Core/Networking/Fusion`.
 
 Files: NetworkService.cs, NetworkService.Operations.cs, FusionRunnerSession.cs, FusionSceneManager.cs, NetworkSceneLoader.cs, LobbyDirectory.cs, ReconnectStore.cs, LocalPlayerIdentity.cs, NetworkSnapshot.cs, NetworkEvent.cs, NetworkInputData.cs, IPlayerInputSource.cs, IRunnerScopeInstaller.cs, NetworkServiceLink.cs, NetworkExtensions.cs, SessionData.cs, ConnectionState.cs.
 
