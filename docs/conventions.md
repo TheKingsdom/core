@@ -26,9 +26,9 @@ The docs have three levels. Refer to the [README](README.md).
 
 - The README links to the responsibility pages and to the overview. It does not link to the folder pages.
 - A responsibility page has these sections: Responsibility, Parts, How it works, Rules and Related responsibilities. The Parts table links to the folder pages.
-- Make one folder page for each folder in `Assets/Scripts/Core` and in `Assets/Scripts/Game`. Use the same folder names and the same layout as the source. Write the names in lowercase and replace a space with a hyphen. A folder with sub-folders has a `README.md` page. Each sub-folder has its own page next to it.
+- Make one folder page for each folder in `Packages/com.thekingsdom.core/Core` and in `Assets/Scripts/Game`. Use the same folder names and the same layout as the source. Write the names in lowercase and replace a space with a hyphen. A folder with sub-folders has a `README.md` page. Each sub-folder has its own page next to it.
 - Use these rules to find the page for a source folder:
-  - Core: the folder `Assets/Scripts/Core/<A>/<B>` has the page `docs/architecture/<a>/<b>.md`.
+  - Core: the folder `Packages/com.thekingsdom.core/Core/<A>/<B>` has the page `docs/architecture/<a>/<b>.md`.
   - Game: the folder `Assets/Scripts/Game/<A>` has the page `docs/architecture/game/<a>.md`.
   - If the folder has sub-folders, the page is the `README.md` in a folder with the name of the source folder. For example, the page for `Assets/Scripts/Game/Foo` with sub-folders is `docs/architecture/game/foo/README.md`.
 - Start each folder page with the source folder path and the file names. Then add a link to its responsibility pages.

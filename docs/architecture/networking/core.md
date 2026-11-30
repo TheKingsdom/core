@@ -1,6 +1,6 @@
 # Core
 
-Source folder: `Assets/Scripts/Core/Networking/Core`. Files: AvatarRegistry.cs, NetworkOperationGate.cs, OperationResult.cs, RosterDelta.cs, RunnerEpoch.cs, SceneRegistrationOperation.cs, ShutdownBarrier.cs, SpawnAdmission.cs.
+Source folder: `Packages/com.thekingsdom.core/Core/Networking/Core`. Files: AvatarRegistry.cs, NetworkOperationGate.cs, OperationResult.cs, RosterDelta.cs, RunnerEpoch.cs, SceneRegistrationOperation.cs, ShutdownBarrier.cs, SpawnAdmission.cs.
 
 Responsibility: [Coop sessions](../coop-sessions.md).
 

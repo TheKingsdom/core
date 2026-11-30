@@ -1,6 +1,6 @@
 # Input
 
-Source folder: `Assets/Scripts/Core/Input`. Files: LocalInputService.cs, GameInputAction.cs, InputActionsFactory.cs, KeyboardShortcuts.cs.
+Source folder: `Packages/com.thekingsdom.core/Core/Input`. Files: LocalInputService.cs, GameInputAction.cs, InputActionsFactory.cs, KeyboardShortcuts.cs.
 
 Responsibility: [Coop sessions](../coop-sessions.md).
 

@@ -1,6 +1,6 @@
 # TextInput
 
-Source folder: `Assets/Scripts/Core/Input/TextInput`. Files: TextInputService.cs, ITextInputProvider.cs, DelegateTextInputProvider.cs, TextInputRequest.cs, TextInputResult.cs.
+Source folder: `Packages/com.thekingsdom.core/Core/Input/TextInput`. Files: TextInputService.cs, ITextInputProvider.cs, DelegateTextInputProvider.cs, TextInputRequest.cs, TextInputResult.cs.
 
 Responsibility: [Coop sessions](../coop-sessions.md).
 

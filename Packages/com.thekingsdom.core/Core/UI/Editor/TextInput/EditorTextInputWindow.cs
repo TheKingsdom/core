@@ -35,7 +35,7 @@ namespace Core.UI.Editor.TextInput
         {
             rootVisualElement.Clear();
             var tree = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-                "Assets/Scripts/Core/UI/Editor/TextInput/EditorTextInputWindow.uxml");
+                "Packages/com.thekingsdom.core/Core/UI/Editor/TextInput/EditorTextInputWindow.uxml");
             tree.CloneTree(rootVisualElement);
             _draft = rootVisualElement.Q<TextField>("draft");
             _draft.label = _request.Title;

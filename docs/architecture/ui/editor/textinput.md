@@ -1,6 +1,6 @@
 # TextInput
 
-Source folder: `Assets/Scripts/Core/UI/Editor/TextInput`. Files: EditorTextInputProvider.cs, EditorTextInputWindow.cs, EditorTextInputWindow.uxml, EditorTextInputWindow.uss.
+Source folder: `Packages/com.thekingsdom.core/Core/UI/Editor/TextInput`. Files: EditorTextInputProvider.cs, EditorTextInputWindow.cs, EditorTextInputWindow.uxml, EditorTextInputWindow.uss.
 
 Responsibility: [Coop sessions](../../coop-sessions.md).
 

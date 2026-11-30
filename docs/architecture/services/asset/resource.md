@@ -1,6 +1,6 @@
 # Services/Asset/Resource
 
-Source folder: `Assets/Scripts/Core/Services/Asset/Resource`. Files: `ResourcesAssetService.cs`, `ResourceAssetHandle.cs`.
+Source folder: `Packages/com.thekingsdom.core/Core/Services/Asset/Resource`. Files: `ResourcesAssetService.cs`, `ResourceAssetHandle.cs`.
 
 Responsibility: [Asset management](../../asset-management.md).
 

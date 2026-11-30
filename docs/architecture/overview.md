@@ -2,11 +2,11 @@
 
 ## Assemblies
 
-The code is in `Assets/Scripts`. The core infrastructure and game entry point use these assemblies.
+The Core code is in the Unity package `Packages/com.thekingsdom.core`. The Game code is in `Assets/Scripts/Game`. The core infrastructure and game entry point use these assemblies.
 
 | Assembly | Path | References | Purpose |
 |----------|------|------------|---------|
-| `Core` | `Assets/Scripts/Core` | UniTask, `Unity.Addressables`, `Unity.ResourceManager` | The shared infrastructure and services |
+| `Core` | `Packages/com.thekingsdom.core/Core` | UniTask, `Unity.Addressables`, `Unity.ResourceManager` | The shared infrastructure and services |
 | `Game` | `Assets/Scripts/Game` | `Core`, UniTask | The code of the game. Refer to [Game starter](game-starter.md). |
 
 `Game` references `Core`. `Core` does not reference `Game`.
@@ -23,7 +23,7 @@ The docs have three levels.
 2. Each responsibility page describes one job of the code. It shows how the parts work together. It links to the folder pages.
 3. Each folder page describes the types in one source folder. It links back to its responsibility pages.
 
-The folder pages are in `docs/architecture/infra`, `docs/architecture/services` and `docs/architecture/game`. They have the same names and the same layout as the folders in `Assets/Scripts/Core` and `Assets/Scripts/Game`.
+The folder pages are in `docs/architecture/infra`, `docs/architecture/services` and `docs/architecture/game`. They have the same names and the same layout as the folders in `Packages/com.thekingsdom.core/Core` and `Assets/Scripts/Game`.
 
 ## Responsibilities
 

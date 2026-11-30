@@ -1,0 +1,26 @@
+{
+    "name": "Game",
+    "rootNamespace": "Game",
+    "references": [
+        "Core",
+        "UniTask",
+        "Core.Input",
+        "Core.UI",
+        "Core.Networking.Core",
+        "Core.Networking.Fusion",
+        "Core.Networking.Players",
+        "Fusion.Unity",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,6 +1,6 @@
 # Players
 
-Source folder: `Assets/Scripts/Core/Networking/Players`. Files: PlayerService.cs, PlayerAvatar.cs, PlayerSessionContext.cs, PlayerSessionCoordinator.cs, LocalPlayerBootstrapper.cs, PlayerSpawnCoordinator.cs, PlayerSessionDirector.cs, ReplicatedSpawnRequest.cs.
+Source folder: `Packages/com.thekingsdom.core/Core/Networking/Players`. Files: PlayerService.cs, PlayerAvatar.cs, PlayerSessionContext.cs, PlayerSessionCoordinator.cs, LocalPlayerBootstrapper.cs, PlayerSpawnCoordinator.cs, PlayerSessionDirector.cs, ReplicatedSpawnRequest.cs.
 
 Responsibility: [Coop sessions](../coop-sessions.md).
 

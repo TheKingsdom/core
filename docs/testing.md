@@ -11,4 +11,6 @@ Run the project EditMode tests with Unity Test Runner. Select the project test a
 
 The `PhotonOnline` cases first check `CORE_PHOTON_APP_ID`. If that value is empty, it checks the local `Core.PhotonAppId` preference and then `PhotonAppSettings`. The tests skip when none is configured. They use a unique Shared room for avatar reconnect and also check recovery after a lobby runner stops. The fixtures use reconnect state in memory.
 
+To make sure that the package sample is the same as the Game sources, run `Tools/sync-sample.ps1 -Check`.
+
 The test scene and prefab are in `Assets/Tests/Integration/Fixtures`. The tests temporarily register the avatar prefab in Fusion and restore the global configuration on exit.
