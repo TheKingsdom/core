@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.2.0]
 
 - Add an optional cancellation token to asynchronous prefab requests in the Resources and Addressables asset services.
 
