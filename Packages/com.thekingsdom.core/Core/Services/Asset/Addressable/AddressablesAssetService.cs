@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Threading;
 using Core.Infra.Logging;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -13,11 +14,13 @@ namespace Core.Services.Asset.Addressable
     {
         private readonly Dictionary<string, IAssetHandle> _handles = new();
 
-        public async UniTask<GameObject> Instantiate(string id)
-        {
-            var handle = await GetGameObjectHandle(id);
+        public UniTask<GameObject> Instantiate(string id) => Instantiate(id, CancellationToken.None);
 
-            return InstantiateFrom(handle, id);
+        public async UniTask<GameObject> Instantiate(string id, CancellationToken cancellationToken)
+        {
+            var handle = await PrefabInstantiation.LoadHandle(id, GetGameObjectHandle, cancellationToken);
+
+            return PrefabInstantiation.Create(this, handle, id, cancellationToken);
         }
 
         public GameObject Instantiate<T>(IInstance<T> instance) where T : Object
@@ -27,13 +30,16 @@ namespace Core.Services.Asset.Addressable
                 throw new ArgumentOutOfRangeException($"{nameof(instance.Id)}", $"Handle for asset {instance.Id} not found");
             }
 
-            return InstantiateFrom(handle, instance.Id);
+            return PrefabInstantiation.Create(this, handle, instance.Id);
         }
 
-        public async UniTask<T> Instantiate<T>(string id) where T : MonoBehaviour
+        public UniTask<T> Instantiate<T>(string id) where T : MonoBehaviour =>
+            Instantiate<T>(id, CancellationToken.None);
+
+        public async UniTask<T> Instantiate<T>(string id, CancellationToken cancellationToken) where T : MonoBehaviour
         {
-            var handle = await GetGameObjectHandle(id);
-            var instance = InstantiateFrom(handle, id);
+            var handle = await PrefabInstantiation.LoadHandle(id, GetGameObjectHandle, cancellationToken);
+            var instance = PrefabInstantiation.Create(this, handle, id, cancellationToken);
             var script = instance.GetComponent<T>();
 
             if (!script)
@@ -126,18 +132,6 @@ namespace Core.Services.Asset.Addressable
             _handles.Add(id, handle);
 
             return handle;
-        }
-
-        private static GameObject InstantiateFrom(IAssetHandle handle, string id)
-        {
-            if (handle.Asset is not GameObject prefab)
-            {
-                throw new InvalidOperationException($"Asset {id} is not a GameObject and can't be instantiated");
-            }
-
-            handle.AddInstance();
-
-            return Object.Instantiate(prefab);
         }
 
         private static void EnsureSucceeded<T>(AsyncOperationHandle<T> operation, string id)

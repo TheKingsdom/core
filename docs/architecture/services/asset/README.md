@@ -1,6 +1,6 @@
 # Services/Asset
 
-Source folder: `Packages/com.thekingsdom.core/Core/Services/Asset`. Files: `IAssetService.cs`, `IInstance.cs`, `DefaultInstance.cs`, `IAssetHandle.cs`.
+Source folder: `Packages/com.thekingsdom.core/Core/Services/Asset`. Files: `IAssetService.cs`, `IInstance.cs`, `DefaultInstance.cs`, `IAssetHandle.cs`, `PrefabInstantiation.cs`.
 
 Responsibility: [Asset management](../../asset-management.md).
 
@@ -20,7 +20,9 @@ There are two implementations. They have the same behavior. They differ in the s
 | Method | Purpose |
 |--------|---------|
 | `UniTask<GameObject> Instantiate(string id)` | Loads the prefab if necessary. Instantiates it. |
+| `UniTask<GameObject> Instantiate(string id, CancellationToken cancellationToken)` | Does the same with a wait that the caller can cancel. |
 | `UniTask<T> Instantiate<T>(string id) where T : MonoBehaviour` | Does the same and returns the component. Throws an exception if the prefab has no `T`. |
+| `UniTask<T> Instantiate<T>(string id, CancellationToken cancellationToken) where T : MonoBehaviour` | Does the same with a wait that the caller can cancel. |
 | `GameObject Instantiate<T>(IInstance<T>)` | Instantiates an asset that is already loaded. It is synchronous. |
 | `UniTask<T> Load<T>(string id)` | Loads an asset and does not instantiate it, for example `RecordStorage`. |
 | `void Destroy<T>(IInstance<T>)` | Destroys an instance. Decrements the count. Unloads the asset at zero if the handle requests it. |
@@ -40,6 +42,20 @@ There are two implementations. They have the same behavior. They differ in the s
 - If `instance.Value` is a `Component`, `Destroy` destroys its `GameObject`, all its components and its children.
 - `Destroy` and `Unload` throw `ArgumentOutOfRangeException` for an unknown id. `Unload` logs a warning if instances are still counted. Refer to [Infra/Logging](../../infra/logging.md).
 - `UnloadAtZero` is `false` by default. For this reason, the service does not unload an asset automatically. A caller can set the flag on a handle.
+
+## Cancel a prefab request
+
+Call the service on the Unity main thread. The token can be canceled from another thread.
+If the token is already canceled, the service does not start a load.
+If the token is canceled during a load, the service cancels the caller's wait on the main thread.
+The load can still fill the cache. It does not create an instance for the canceled caller.
+If cancellation occurs during prefab creation, the service deactivates and destroys the instance once.
+If the method returns an instance, the caller owns it. A later cancellation does not destroy it.
+
+Both back ends use `PrefabInstantiation` for this behavior.
+If a load fails after the caller cancels the wait, the service reports the failure to the log.
+Calls without a token and the synchronous path do not use a cancellation wait.
+A custom `IAssetService` implementation must add both token overloads.
 
 ## Users
 

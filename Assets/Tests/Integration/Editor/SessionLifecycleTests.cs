@@ -980,13 +980,18 @@ namespace Core.Tests.Integration
             public T View<T>(string id) where T : MonoBehaviour =>
                 _instances.TryGetValue(id, out var instance) ? instance.GetComponent<T>() : null;
 
-            public async UniTask<GameObject> Instantiate(string id)
+            public UniTask<GameObject> Instantiate(string id) => Instantiate(id, CancellationToken.None);
+
+            public async UniTask<GameObject> Instantiate(string id, CancellationToken cancellationToken)
             {
+                cancellationToken.ThrowIfCancellationRequested();
+
                 if (BeforeInstantiate != null)
                 {
-                    await BeforeInstantiate(id);
+                    await BeforeInstantiate(id).AttachExternalCancellation(cancellationToken);
                 }
 
+                cancellationToken.ThrowIfCancellationRequested();
                 var instance = UnityEngine.Object.Instantiate(_templates[id]);
                 _instances[id] = instance;
                 return instance;
@@ -995,8 +1000,11 @@ namespace Core.Tests.Integration
             public GameObject Instantiate<T>(IInstance<T> instance) where T : UnityEngine.Object =>
                 throw new NotSupportedException();
 
-            public async UniTask<T> Instantiate<T>(string id) where T : MonoBehaviour =>
-                (await Instantiate(id)).GetComponent<T>();
+            public UniTask<T> Instantiate<T>(string id) where T : MonoBehaviour =>
+                Instantiate<T>(id, CancellationToken.None);
+
+            public async UniTask<T> Instantiate<T>(string id, CancellationToken cancellationToken) where T : MonoBehaviour =>
+                (await Instantiate(id, cancellationToken)).GetComponent<T>();
 
             public UniTask<T> Load<T>(string id) where T : UnityEngine.Object =>
                 UniTask.FromResult(id == "RecordsStorage" ? _storage as T : throw new ArgumentException(id));
