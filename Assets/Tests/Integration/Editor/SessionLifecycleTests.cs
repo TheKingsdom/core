@@ -980,9 +980,7 @@ namespace Core.Tests.Integration
             public T View<T>(string id) where T : MonoBehaviour =>
                 _instances.TryGetValue(id, out var instance) ? instance.GetComponent<T>() : null;
 
-            public UniTask<GameObject> Instantiate(string id) => Instantiate(id, CancellationToken.None);
-
-            public async UniTask<GameObject> Instantiate(string id, CancellationToken cancellationToken)
+            public async UniTask<GameObject> Instantiate(string id, CancellationToken cancellationToken = default)
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
@@ -1000,10 +998,7 @@ namespace Core.Tests.Integration
             public GameObject Instantiate<T>(IInstance<T> instance) where T : UnityEngine.Object =>
                 throw new NotSupportedException();
 
-            public UniTask<T> Instantiate<T>(string id) where T : MonoBehaviour =>
-                Instantiate<T>(id, CancellationToken.None);
-
-            public async UniTask<T> Instantiate<T>(string id, CancellationToken cancellationToken) where T : MonoBehaviour =>
+            public async UniTask<T> Instantiate<T>(string id, CancellationToken cancellationToken = default) where T : MonoBehaviour =>
                 (await Instantiate(id, cancellationToken)).GetComponent<T>();
 
             public UniTask<T> Load<T>(string id) where T : UnityEngine.Object =>

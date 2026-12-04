@@ -12,9 +12,7 @@ namespace Core.Services.Asset.Resource
     {
         private readonly Dictionary<string, ResourceAssetHandle> _handles = new();
 
-        public UniTask<GameObject> Instantiate(string id) => Instantiate(id, CancellationToken.None);
-
-        public async UniTask<GameObject> Instantiate(string id, CancellationToken cancellationToken)
+        public async UniTask<GameObject> Instantiate(string id, CancellationToken cancellationToken = default)
         {
             var handle = await PrefabInstantiation.LoadHandle(id, GetGameObjectHandle, cancellationToken);
 
@@ -31,10 +29,7 @@ namespace Core.Services.Asset.Resource
             return PrefabInstantiation.Create(this, handle, instance.Id);
         }
 
-        public UniTask<T> Instantiate<T>(string id) where T : MonoBehaviour =>
-            Instantiate<T>(id, CancellationToken.None);
-
-        public async UniTask<T> Instantiate<T>(string id, CancellationToken cancellationToken) where T : MonoBehaviour
+        public async UniTask<T> Instantiate<T>(string id, CancellationToken cancellationToken = default) where T : MonoBehaviour
         {
             var handle = await PrefabInstantiation.LoadHandle(id, GetGameObjectHandle, cancellationToken);
             var instance = PrefabInstantiation.Create(this, handle, id, cancellationToken);

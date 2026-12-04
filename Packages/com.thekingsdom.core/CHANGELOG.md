@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Add cancelable prefab requests to the Resources and Addressables asset services.
+- Add an optional cancellation token to asynchronous prefab requests in the Resources and Addressables asset services.
 
 ## [0.1.0]
 
