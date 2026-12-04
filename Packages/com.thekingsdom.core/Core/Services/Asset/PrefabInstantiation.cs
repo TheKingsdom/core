@@ -31,31 +31,22 @@ namespace Core.Services.Asset
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            if (handle.Asset is not GameObject prefab)
+            if (handle.Asset is not GameObject prefab || !prefab)
             {
-                throw new InvalidOperationException($"Asset {id} is not a GameObject and can't be instantiated");
+                throw new InvalidOperationException($"Asset {id} is not a valid GameObject and can't be instantiated");
+            }
+
+            var instance = Object.Instantiate(prefab);
+            if (!instance)
+            {
+                throw new InvalidOperationException($"Asset {id} did not create an instance");
             }
 
             handle.AddInstance();
-            GameObject instance;
-
-            try
-            {
-                instance = Object.Instantiate(prefab);
-            }
-            catch
-            {
-                handle.RemoveInstance();
-                throw;
-            }
 
             if (cancellationToken.IsCancellationRequested)
             {
-                if (instance)
-                {
-                    instance.SetActive(false);
-                }
-
+                instance.SetActive(false);
                 service.Destroy(new DefaultInstance<GameObject>(id, instance));
                 cancellationToken.ThrowIfCancellationRequested();
             }

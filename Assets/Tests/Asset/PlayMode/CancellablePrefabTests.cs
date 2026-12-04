@@ -175,6 +175,31 @@ namespace Core.Tests.Asset
             });
 
         [UnityTest]
+        public IEnumerator CloneDestroyedDuringAwakeDoesNotChangeInstanceCount([Values] bool addressable) =>
+            UniTask.ToCoroutine(async () =>
+            {
+                await UseService(addressable);
+                AssetInstantiationProbe.Created = instance => Object.DestroyImmediate(instance);
+
+                try
+                {
+                    _ownedInstance = await _service.Instantiate(Id);
+                    Assert.Fail("Unity must reject a clone destroyed during its creation.");
+                }
+                catch (UnityException exception)
+                {
+                    Assert.That(exception.Message, Does.Contain("destroyed during creation"));
+                }
+
+                Assert.That(Count, Is.Zero);
+
+                AssetInstantiationProbe.Created = null;
+                _ownedInstance = await _service.Instantiate(Id);
+                Assert.That(_ownedInstance, Is.Not.Null);
+                Assert.That(Count, Is.EqualTo(1));
+            });
+
+        [UnityTest]
         public IEnumerator CancelWhileLoadingDoesNotCreateAnInstanceOrCancelAnotherCaller() =>
             UniTask.ToCoroutine(async () =>
             {
