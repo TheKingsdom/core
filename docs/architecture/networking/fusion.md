@@ -13,6 +13,8 @@ Responsibility: [Coop sessions](../coop-sessions.md).
 ## Composition contract
 
 Construct the service with the directory, reconnect store, and identity. Configure the installer in the session module before the first network command.
+The constructor can also take a `NetworkProjectConfig`. Use a separate config and keep it valid for the service lifetime.
+The service passes it to `StartGameArgs.Config` on room start. Without this config, Fusion uses its default config.
 `IRunnerScopeInstaller.Install` creates the player context. `Release` clears the context after runner shutdown.
 `PrepareRoomAsync` must complete before the service publishes `InRoom`.
 `PrepareLeaveAsync` releases local player resources before runner shutdown.

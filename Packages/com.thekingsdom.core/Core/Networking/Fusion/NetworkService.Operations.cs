@@ -18,6 +18,7 @@ namespace Core.Networking.Fusion
         private NetworkOperationGate _operations;
         private bool _disposed;
         private readonly CancellationToken _applicationExit;
+        private readonly NetworkProjectConfig _runnerConfig;
 
         private NetworkOperationGate Operations => _operations ??= new NetworkOperationGate(() => _epochs.Generation);
         public NetworkSnapshot Snapshot { get; private set; } = new(default, ConnectionPhase.Disconnected);
@@ -25,11 +26,18 @@ namespace Core.Networking.Fusion
 
         public NetworkService(LobbyDirectory directory, ReconnectStore reconnect, LocalPlayerIdentity identity,
             IBroadcaster broadcaster = null)
+            : this(directory, reconnect, identity, broadcaster, null)
+        {
+        }
+
+        public NetworkService(LobbyDirectory directory, ReconnectStore reconnect, LocalPlayerIdentity identity,
+            IBroadcaster broadcaster, NetworkProjectConfig runnerConfig)
         {
             Directory = directory ?? throw new ArgumentNullException(nameof(directory));
             Reconnect = reconnect ?? throw new ArgumentNullException(nameof(reconnect));
             _identity = identity ?? throw new ArgumentNullException(nameof(identity));
             _broadcaster = broadcaster ?? new Broadcaster();
+            _runnerConfig = runnerConfig;
             _applicationExit = UnityEngine.Application.exitCancellationToken;
             Reconnect.Restore();
         }
@@ -182,6 +190,7 @@ namespace Core.Networking.Fusion
 
                 var arguments = new StartGameArgs
                 {
+                    Config = _runnerConfig,
                     GameMode = isSolo ? GameMode.Single : GameMode.Shared,
                     SessionName = create?.Name ?? locator?.Name ?? string.Empty,
                     EnableClientSessionCreation = create != null,
